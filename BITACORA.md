@@ -14,3 +14,7 @@
 
 **Qué decidimos**
 - Decidimos que como ambos somos ambos roles, vamos a hacer el trabajo de esos roles turnandonos por día que trabajemos
+
+# 04/12/2026
+**Qué hice?**
+- Agregué la app de la web de mi diseño (leandro), terminé de completar el Trello
