@@ -19,3 +19,4 @@
 **Qué hice?**
 - Agregué la app de la web de mi diseño (leandro), terminé de completar el Trello
 - (Diego) Actualize la el diseño de la app a uno mas inituitivo y dinamico en relacion al la conexion con el robot la cámara, control, etc.
+- (Diego) Conseguí Hacer un Commit de todo lo  Necesario para que el programa funcione Correctamente
