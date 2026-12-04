@@ -18,3 +18,4 @@
 # 04/12/2026
 **Qué hice?**
 - Agregué la app de la web de mi diseño (leandro), terminé de completar el Trello
+- Actualize la el diseño de la app a uno mas inituitivo y dinamico en relacion al la conexion con el robot la cámara, control, etc.
