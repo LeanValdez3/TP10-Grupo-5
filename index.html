@@ -1,49 +1,118 @@
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YoLo · Panel de control</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YoLo · Panel de control</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <div>
-    <h1>YoLo</h1>
-    <p>Panel de control del robot</p>
-  </div>
 
-  <div>
-    <h2>Estado</h2>
-    <p id="estado">Robot detenido</p>
-  </div>
+    <header class="encabezado">
+        <div class="marca">
+            <span class="simbolo">🤖</span>
+            <div>
+                <h1>YoLo</h1>
+                <p>Robot Control System</p>
+            </div>
+        </div>
 
-  <div>
-    <h2>Cámara</h2>
-    <div id="camara">
-      <p>Acá va a ir el video del robot.</p>
-    </div>
-  </div>
+        <div class="version">
+            SOFTWARE II · 5.º AÑO
+        </div>
+    </header>
 
-  <div>
-    <h2>Controles</h2>
-    <div id="controles">
-      <button data-comando="adelante">Adelante</button>
-      <button data-comando="izquierda">Izquierda</button>
-      <button data-comando="stop">Detener</button>
-      <button data-comando="derecha">Derecha</button>
-      <button data-comando="atras">Atrás</button>
-    </div>
-  </div>
+    <main class="panel">
 
-  <div>
-    <h2>Últimos comandos</h2>
-    <ul id="historial"></ul>
-  </div>
+        <section class="tarjeta estado-card">
+            <div class="titulo-seccion">
+                <span class="indicador"></span>
+                <h2>Estado del robot</h2>
+            </div>
 
-  <div>
-    <p>Proyecto YoLo · CTPOBA · Software II · 5.º año 1ra división · Nicolás Cussi · Leandro Valdez y Diego Rementeria</p>
-  </div>
+            <p id="estado">Robot detenido</p>
+        </section>
 
-  <script src="app.js"></script>
+        <section class="tarjeta camara-card">
+            <div class="titulo-seccion">
+                <span class="icono">◉</span>
+                <h2>Cámara en vivo</h2>
+            </div>
+
+            <div id="camara">
+                <div class="camara-mensaje">
+                    <span class="camara-icono">▣</span>
+                    <p>SEÑAL DE VIDEO</p>
+                    <small>Esperando conexión con el robot...</small>
+                </div>
+            </div>
+
+            <div class="camara-footer">
+                <span>YOLO CAM</span>
+                <span>● SISTEMA EN ESPERA</span>
+            </div>
+        </section>
+
+        <section class="tarjeta controles-card">
+            <div class="titulo-seccion">
+                <span class="icono">✣</span>
+                <h2>Controles de movimiento</h2>
+            </div>
+
+            <p class="instruccion">Utilizá los botones para dirigir el robot.</p>
+
+            <div id="controles">
+
+                <button class="control arriba" data-comando="adelante" aria-label="Adelante">
+                    ▲
+                    <span>Adelante</span>
+                </button>
+
+                <button class="control izquierda" data-comando="izquierda" aria-label="Izquierda">
+                    ◀
+                    <span>Izquierda</span>
+                </button>
+
+                <button class="control detener" data-comando="stop" aria-label="Detener">
+                    ■
+                    <span>STOP</span>
+                </button>
+
+                <button class="control derecha" data-comando="derecha" aria-label="Derecha">
+                    ▶
+                    <span>Derecha</span>
+                </button>
+
+                <button class="control abajo" data-comando="atras" aria-label="Atrás">
+                    ▼
+                    <span>Atrás</span>
+                </button>
+
+            </div>
+
+            <p class="ayuda-controles">Presioná STOP para detener el movimiento.</p>
+        </section>
+
+        <section class="tarjeta historial-card">
+            <div class="titulo-seccion">
+                <span class="icono">▤</span>
+                <h2>Últimos comandos</h2>
+            </div>
+
+            <ul id="historial">
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>YOLO SYSTEM © 2026</p>
+        <span>Proyecto YoLo · Software II · 5.º año</span>
+        <span>Diego Rementeria © 2026 · Leandro Valdez © 2026</span>
+    </footer>
+
+    <script src="app.js"></script>
+
 </body>
 </html>
