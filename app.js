@@ -39,3 +39,15 @@ botones.forEach((boton) => {
     enviarComando(boton.dataset.comando);
   });
 });
+function cambiarEstadoRobot(estado) {
+    const tarjeta = document.querySelector(".estado-card");
+
+    tarjeta.classList.remove(
+        "robot-detenido",
+        "robot-conectado",
+        "robot-moviendo",
+        "robot-error"
+    );
+
+    tarjeta.classList.add("robot-" + estado);
+}
