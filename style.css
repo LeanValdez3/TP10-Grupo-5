@@ -1,0 +1,622 @@
+/* Estilos del panel de YoLo.
+   Este archivo está casi vacío a propósito: el diseño lo hacés vos. */
+
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #151515;
+    color: #eeeeee;
+    min-height: 100vh;
+    padding: 25px;
+    overflow-x: hidden;
+    isolation: isolate;
+}
+
+/* Fondo animado inspirado en PS3 / PS4 */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -30%;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 20% 35%,
+            rgba(130, 130, 130, 0.16), transparent 35%),
+        radial-gradient(ellipse at 75% 25%,
+            rgba(220, 220, 220, 0.09), transparent 30%),
+        radial-gradient(ellipse at 55% 80%,
+            rgba(100, 100, 100, 0.18), transparent 40%),
+        linear-gradient(135deg, #101010, #252525, #111111);
+
+    background-size: 150% 150%;
+    animation: fondoFluido 22s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(255, 255, 255, 0.012) 4px
+        );
+
+    opacity: 0.5;
+}
+
+@keyframes fondoFluido {
+    0% {
+        transform: translate(-3%, -2%) scale(1);
+        background-position: 0% 50%;
+    }
+
+    50% {
+        transform: translate(2%, 3%) scale(1.08);
+        background-position: 100% 40%;
+    }
+
+    100% {
+        transform: translate(-1%, 1%) scale(1.04);
+        background-position: 40% 100%;
+    }
+}
+
+/* =========================================
+   2. ENCABEZADO
+========================================= */
+
+.encabezado {
+    max-width: 1250px;
+    margin: 0 auto 25px;
+    padding: 22px 25px;
+
+    background: linear-gradient(120deg, #393939, #222222);
+    border: 1px solid #666666;
+    border-left: 5px solid #aaaaaa;
+
+    border-radius: 3px 12px 3px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow:
+        0 5px 0 #080808,
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.simbolo {
+    width: 55px;
+    height: 55px;
+
+    background: linear-gradient(145deg, #777777, #353535);
+    border: 2px solid #aaaaaa;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+
+    box-shadow:
+        0 4px 0 #111111,
+        inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.marca h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+.marca p {
+    color: #aaaaaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.version {
+    color: #aaaaaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   3. DISTRIBUCIÓN PRINCIPAL
+========================================= */
+
+.panel {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+
+    grid-template-areas:
+        "estado estado"
+        "camara controles"
+        "historial controles";
+
+    gap: 20px;
+}
+
+/* =========================================
+   4. TARJETAS Y PANELES
+========================================= */
+
+.tarjeta {
+    position: relative;
+
+    background: linear-gradient(145deg, #303030, #222222);
+
+    border: 1px solid #555555;
+    border-top: 2px solid #777777;
+
+    border-radius: 3px 12px 3px 12px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 5px 0 #090909,
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.titulo-seccion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.titulo-seccion h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: #eeeeee;
+}
+
+.icono {
+    color: #cccccc;
+    font-size: 23px;
+}
+
+/* =========================================
+   5. ESTADO DEL ROBOT
+========================================= */
+
+.estado-card {
+    grid-area: estado;
+}
+
+/* Indicador fijo del estado */
+
+.estado-card .indicador {
+    width: 11px;
+    height: 11px;
+
+    background: #cccccc;
+    border-radius: 50%;
+
+    box-shadow: 0 0 7px rgba(220, 220, 220, 0.5);
+
+    animation: none;
+}
+
+#estado {
+    display: inline-block;
+
+    padding: 10px 18px;
+
+    background: #1c1c1c;
+    border: 1px solid #666666;
+    border-left: 3px solid #aaaaaa;
+
+    border-radius: 2px;
+
+    color: #dddddd;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* =========================================
+   6. CÁMARA
+========================================= */
+
+.camara-card {
+    grid-area: camara;
+}
+
+/* Indicador amarillo: cámara sin conexión */
+
+.camara-card .icono {
+    color: #e5c44f;
+    text-shadow: 0 0 9px rgba(229, 196, 79, 0.55);
+
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+/* Indicador rojo: conexión estable
+   Se activa agregando .conectada a .camara-card */
+
+.camara-card.conectada .icono {
+    color: #ed5555;
+    text-shadow: 0 0 10px rgba(237, 85, 85, 0.7);
+}
+
+/* Espacio del video */
+
+#camara {
+    min-height: 330px;
+
+    background:
+        radial-gradient(ellipse at center, #252525, #101010 75%);
+
+    border: 2px solid #555555;
+    border-radius: 2px 10px 2px 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    overflow: hidden;
+}
+
+.camara-mensaje {
+    color: #bbbbbb;
+}
+
+.camara-icono {
+    font-size: 55px;
+    color: #888888;
+}
+
+.camara-mensaje p {
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 12px 0;
+}
+
+.camara-mensaje small {
+    color: #777777;
+}
+
+.camara-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 13px;
+
+    color: #aaaaaa;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   7. CONTROLES
+========================================= */
+
+.controles-card {
+    grid-area: controles;
+}
+
+.instruccion {
+    color: #aaaaaa;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+#controles {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 95px);
+
+    gap: 12px;
+    max-width: 370px;
+    margin: auto;
+
+    grid-template-areas:
+        ". arriba ."
+        "izquierda detener derecha"
+        ". abajo .";
+}
+
+/* Botones generales */
+
+.control {
+    border: 2px solid #888888;
+    border-radius: 8px 14px 8px 14px;
+
+    background: linear-gradient(145deg, #777777, #414141);
+
+    color: #f0f0f0;
+    font-size: 27px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    box-shadow:
+        0 5px 0 #1a1a1a,
+        inset 0 2px 3px #aaaaaa;
+
+    transition: 0.15s;
+}
+
+.control span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #eeeeee;
+}
+
+.control:hover {
+    background: linear-gradient(145deg, #999999, #555555);
+    transform: translateY(-2px);
+}
+
+.control:active {
+    transform: translateY(4px);
+
+    box-shadow:
+        0 1px 0 #1a1a1a,
+        inset 0 2px 4px #333333;
+}
+
+/* Posiciones */
+
+.arriba {
+    grid-area: arriba;
+    border-bottom: 3px solid #70b875;
+}
+
+.izquierda {
+    grid-area: izquierda;
+    border-bottom: 3px solid #5995d6;
+}
+
+.derecha {
+    grid-area: derecha;
+    border-bottom: 3px solid #d77b9b;
+}
+
+.abajo {
+    grid-area: abajo;
+    border-bottom: 3px solid #e1c35c;
+}
+
+/* Botón central STOP */
+
+.detener {
+    grid-area: detener;
+
+    background: linear-gradient(145deg, #555555, #292929);
+
+    border: 2px solid #aaaaaa;
+    border-bottom: 4px solid #c65e5e;
+
+    color: #ffffff;
+    font-size: 25px;
+}
+
+.detener:hover {
+    background: linear-gradient(145deg, #777777, #383838);
+}
+
+.ayuda-controles {
+    text-align: center;
+    margin-top: 28px;
+    color: #999999;
+    font-size: 12px;
+}
+
+/* =========================================
+   8. HISTORIAL
+========================================= */
+
+.historial-card {
+    grid-area: historial;
+}
+
+#historial {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+#historial li {
+    padding: 12px;
+
+    background: #202020;
+    border-left: 4px solid #999999;
+
+    border-radius: 2px 6px 2px 6px;
+
+    color: #dddddd;
+    font-size: 13px;
+}
+
+/* =========================================
+   9. PIE DE PÁGINA
+========================================= */
+
+footer {
+    max-width: 1250px;
+    margin: 30px auto 0;
+    padding: 15px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #888888;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   10. TABLETS Y CELULARES
+========================================= */
+
+@media (max-width: 750px) {
+
+    body {
+        padding: 13px;
+    }
+
+    .encabezado {
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    .marca h1 {
+        font-size: 25px;
+    }
+
+    .version {
+        display: none;
+    }
+
+    .panel {
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "estado"
+            "camara"
+            "controles"
+            "historial";
+
+        gap: 15px;
+    }
+
+    .tarjeta {
+        padding: 18px;
+    }
+
+    #camara {
+        min-height: 240px;
+    }
+
+    #controles {
+        grid-template-rows: repeat(3, 85px);
+        gap: 10px;
+        max-width: 330px;
+    }
+
+    .control {
+        font-size: 24px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    /* Fondo más suave en pantallas pequeñas */
+
+    body::before {
+        animation-duration: 30s;
+    }
+}
+
+/* =========================================
+   11. CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .tarjeta {
+        padding: 14px;
+    }
+
+    #controles {
+        grid-template-rows: repeat(3, 75px);
+        gap: 7px;
+    }
+
+    .control span {
+        font-size: 9px;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 15px;
+    }
+
+    .camara-footer {
+        font-size: 8px;
+    }
+
+    .marca h1 {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   12. ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* ESTADOS DEL ROBOT */
+
+.estado-card.robot-detenido .indicador {
+    background: #cccccc;
+    box-shadow: 0 0 7px #cccccc;
+}
+
+.estado-card.robot-conectado .indicador {
+    background: #70b875;
+    box-shadow: 0 0 9px #70b875;
+}
+
+.estado-card.robot-moviendo .indicador {
+    background: #5995d6;
+    box-shadow: 0 0 9px #5995d6;
+}
+
+.estado-card.robot-error .indicador {
+    background: #e05b5b;
+    box-shadow: 0 0 9px #e05b5b;
+}
